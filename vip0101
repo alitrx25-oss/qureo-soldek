@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUREO VIP · لوحة الحل الخاصة</title>
+<meta name="description" content="لوحة QUREO VIP: تشغيل فوري بدون طابور، نشاط مباشر لكل عملية، وإدارة حساباتك من مكان واحد.">
+<meta name="theme-color" content="#05070d">
+<meta name="robots" content="noindex, nofollow">
+<script src="/theme.js?v=3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=30">
+<script src="/app.js?v=52" defer></script>
+</head>
+<body class="vip-body">
+<div class="vip-wrap" id="vip-root">
+
+  <!-- ============ LOGIN GATE ============ -->
+  <section id="vip-gate" class="vip-gate">
+    <div class="panel">
+      <div class="vip-logo-line">
+        <span class="brand-mark">Q</span>
+        <span class="brand-text"><strong>حل كيريو VIP</strong><small>PRIVATE ACCESS · NO QUEUE</small></span>
+      </div>
+      <h1>لوحة الحل الخاصة</h1>
+      <p class="lead">مساحة خاصة لإدارة الحلول ومتابعة كل خطوة لحظة بلحظة. ادخل بكلمة سر حسابك وابدأ فورًا.</p>
+      <form id="vip-login-form" autocomplete="off">
+        <div class="field">
+          <label for="vip-login-key">كلمة سر حساب VIP</label>
+          <div class="input-group">
+            <input id="vip-login-key" type="password" autocomplete="off" placeholder="••••••••••••">
+            <button id="vip-toggle-key" class="button button-ghost button-sm" type="button">عرض</button>
+          </div>
+        </div>
+        <p id="vip-login-error" class="status" role="alert"></p>
+        <button id="vip-login-button" class="button button-primary full-width" type="submit">دخول للوحة ←</button>
+      </form>
+      <div class="vip-perks">
+        <span>⚡ تشغيل فوري</span>
+        <span>🛡️ خصوصية لكل حساب</span>
+        <span>📡 نشاط مباشر</span>
+      </div>
+      <div class="vip-buy">
+        ماعندكش حساب؟
+        <a href="/#quick">اشترِ حسابات VIP من هنا — تأكيد فوري بفودافون كاش.</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <div id="vip-dashboard" class="vip-hidden">
+
+    <header class="vip-header">
+      <a class="brand" href="/vip0101">
+        <span class="brand-mark">Q</span>
+        <span class="brand-text"><strong>QUREO VIP</strong><small>PRIVATE SOLVER DASHBOARD</small></span>
+      </a>
+      <span class="spacer"></span>
+      <span id="vip-account-chip">VIP</span>
+      <button class="theme-toggle" type="button" aria-label="تبديل المظهر"><span class="moon">☾</span><span class="sun">☀</span></button>
+      <button id="vip-logout" class="button button-ghost button-sm" type="button">تسجيل خروج</button>
+    </header>
+
+    <section class="vip-hero">
+      <p id="vip-role-label">VIP WORKSPACE</p>
+      <h1>أهلًا بيك في مساحتك.</h1>
+      <p id="vip-limit-note">ابدأ حل جديد وتابع العمليات الخاصة بك من مكان واحد.</p>
+    </section>
+
+    <section class="vip-stats" aria-label="إحصائيات الحلول">
+      <div class="stat"><b id="vip-stat-running">0</b><span>حلول شغالة الآن</span></div>
+      <div class="stat"><b id="vip-stat-finished">0</b><span>حلول مكتملة</span></div>
+      <div class="stat"><b id="vip-stat-total">0</b><span>كل العمليات الظاهرة</span></div>
+    </section>
+
+    <div class="vip-grid">
+      <div>
+        <!-- ---- new solve ---- -->
+        <section class="vip-panel">
+          <div class="vip-panel-head">
+            <div>
+              <h2>ابدأ حل جديد</h2>
+              <p>بيانات الطالب والكورس، والباقي علينا.</p>
+            </div>
+            <span class="vip-flag" style="color:var(--brand-2);border-color:var(--line);background:var(--panel)">01</span>
+          </div>
+          <form id="vip-solve-form" autocomplete="off">
+            <div class="field">
+              <label for="vip-student-id">كود الطالب</label>
+              <input id="vip-student-id" type="text" inputmode="numeric" autocomplete="off" placeholder="كود الطالب على كيريو">
+            </div>
+            <div class="field">
+              <label for="vip-student-password">كلمة سر الطالب</label>
+              <input id="vip-student-password" type="text" autocomplete="off" placeholder="كلمة سر كيريو">
+            </div>
+            <div class="field">
+              <span class="field-label">نوع المدرسة</span>
+              <div class="vip-track-row">
+                <button type="button" data-vip-track="gov" class="vip-active">حكومي</button>
+                <button type="button" data-vip-track="lang">لغات</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="vip-course">الكورس</label>
+              <select id="vip-course"></select>
+            </div>
+            <p id="vip-solve-message" class="status" role="status"></p>
+            <button id="vip-start-button" class="button button-primary full-width" type="submit">ابدأ الحل الآن ⚡</button>
+            <p class="hint" style="margin-top:10px;color:var(--faint);font-size:12px">الطلب بينفذ مباشرة، من غير انتظار أو طابور.</p>
+          </form>
+        </section>
+
+        <!-- ---- bulk (admin only) ---- -->
+        <section id="vip-bulk-panel" class="vip-panel vip-hidden">
+          <div class="vip-panel-head">
+            <div>
+              <h2>حل جماعي</h2>
+              <p>الصق الطلاب بأي ترتيب: ID ثم كلمة السر ثم السنة/الكورس. بدون كورس = أولى جافا.</p>
+            </div>
+            <span class="vip-flag">ADMIN ONLY</span>
+          </div>
+          <div class="field">
+            <label for="vip-bulk-input">الطلاب والكورسات</label>
+            <textarea id="vip-bulk-input" spellcheck="false" placeholder="4539052&#10;EroesroAW&#10;اولي&#10;40539532&#10;ESPOEWA"></textarea>
+          </div>
+          <p id="vip-bulk-message" class="status"></p>
+          <div class="wizard-actions">
+            <button id="vip-bulk-start" class="button button-primary" type="button">بدء الحل الجماعي ⚡</button>
+            <button id="vip-bulk-clear" class="button button-ghost" type="button">مسح</button>
+          </div>
+          <div id="vip-bulk-results"></div>
+        </section>
+      </div>
+
+      <div>
+        <!-- ---- live log ---- -->
+        <section class="vip-panel">
+          <div class="vip-panel-head">
+            <div>
+              <h2 id="vip-log-title">النشاط المباشر</h2>
+              <p>اختار أي عملية من القائمة لعرض تفاصيلها.</p>
+            </div>
+            <span class="running-badge active">LIVE</span>
+          </div>
+          <div id="vip-log" class="terminal"></div>
+        </section>
+
+        <!-- ---- runs ---- -->
+        <section class="vip-panel">
+          <div class="vip-panel-head">
+            <div>
+              <h2 id="vip-runs-title">عملياتك الحالية</h2>
+              <p id="vip-runs-subtitle">آخر العمليات والنشاط الخاص بك فقط — بدون عرض كلمات السر.</p>
+            </div>
+            <button id="vip-refresh" class="button button-ghost button-sm" type="button">تحديث ↻</button>
+          </div>
+          <div id="vip-runs" class="vip-runs-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ INSTANT VIP (admin, always visible above the admin panel) ============ -->
+    <section id="vip-instant-panel" class="vip-panel vip-hidden">
+      <div class="vip-panel-head">
+        <div>
+          <h2>إنشاء VIP فوري</h2>
+          <p>اختار عدد الطلاب — الحساب يتعمل في ثانية، وتنسخ الرابط وكلمة السر للعميل.</p>
+        </div>
+        <span class="vip-flag">INSTANT</span>
+      </div>
+      <div id="vip-instant-options" class="vip-instant-options">
+        <button type="button" data-vip-instant="5"><strong>5</strong><small>طلاب · 50 ج</small></button>
+        <button type="button" data-vip-instant="10"><strong>10</strong><small>طلاب · 65 ج</small></button>
+        <button type="button" data-vip-instant="35"><strong>35</strong><small>طلاب · 250 ج</small></button>
+        <button type="button" data-vip-instant="50"><strong>50</strong><small>طلاب · 325 ج</small></button>
+      </div>
+      <p id="vip-instant-message" class="status"></p>
+      <div id="vip-instant-result" class="vip-hidden"></div>
+    </section>
+
+    <!-- ============ ADMIN ============ -->
+    <section id="vip-admin-panel" class="vip-panel vip-hidden">
+      <div class="vip-panel-head">
+        <div>
+          <h2>لوحة الأدمن</h2>
+          <p>الطلبات والحسابات والمدفوعات والعمليات — كلها من مكان واحد.</p>
+        </div>
+        <span class="vip-flag">MAIN ADMIN</span>
+      </div>
+      <div class="vip-toolbar">
+        <button id="vip-free-toggle" class="button button-secondary button-sm" type="button">الحل المجاني: —</button>
+      </div>
+
+      <nav class="vip-admin-tabs" id="vip-admin-tabs" aria-label="أقسام الأدمن">
+        <button type="button" data-vip-admin-tab="orders" class="vip-on">🧾 الطلبات</button>
+        <button type="button" data-vip-admin-tab="accounts">👑 حسابات VIP</button>
+        <button type="button" data-vip-admin-tab="sms">📩 الدفع / SMS</button>
+        <button type="button" data-vip-admin-tab="runs">⚡ كل العمليات</button>
+      </nav>
+
+      <!-- ---- orders ---- -->
+      <div data-vip-admin-pane="orders" class="vip-on">
+        <div id="vip-overview-chips" class="vip-overview"></div>
+        <div class="vip-toolbar">
+          <input id="vip-order-search" type="search" placeholder="ابحث بكود الطلب أو الرقم أو الباقة…" aria-label="بحث في الطلبات">
+          <select id="vip-order-page-size" aria-label="عدد الصفوف">
+            <option value="10">10 / صفحة</option>
+            <option value="20">20 / صفحة</option>
+            <option value="30">30 / صفحة</option>
+            <option value="40">40 / صفحة</option>
+            <option value="50">50 / صفحة</option>
+          </select>
+          <div id="vip-order-filter">
+            <button type="button" data-vip-order-filter="all" class="vip-on">الكل</button>
+            <button type="button" data-vip-order-filter="pending">معلّقة 💛</button>
+            <button type="button" data-vip-order-filter="approved">متأكدة ✓</button>
+            <button type="button" data-vip-order-filter="expired">منتهية</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>الكود</th><th>الباقة</th><th>السعر</th><th>رقم المحوّل</th><th>الحالة</th><th>الإنشاء</th><th>حلول</th><th>إجراءات</th></tr>
+            </thead>
+            <tbody id="vip-orders-body"></tbody>
+          </table>
+        </div>
+        <p id="vip-orders-empty" class="vip-empty">مفيش طلبات هنا</p>
+        <div id="vip-orders-pager" class="vip-pager"></div>
+      </div>
+
+      <!-- ---- VIP accounts ---- -->
+      <div data-vip-admin-pane="accounts">
+        <form id="vip-account-form" autocomplete="off">
+          <div class="field-row">
+            <div class="field">
+              <label for="vip-new-name">اسم الحساب</label>
+              <input id="vip-new-name" type="text" placeholder="اسم العميل">
+            </div>
+            <div class="field">
+              <label for="vip-new-password">كلمة سر جديدة</label>
+              <input id="vip-new-password" type="text" autocomplete="off" placeholder="كلمة سر الحساب">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="vip-new-limit">أقصى تشغيل متزامن</label>
+              <input id="vip-new-limit" type="number" min="1" max="60" value="2">
+            </div>
+            <div class="field">
+              <label for="vip-new-max-accounts">أقصى عدد طلاب (0 = غير محدود)</label>
+              <input id="vip-new-max-accounts" type="number" min="0" max="100000" value="0">
+            </div>
+          </div>
+          <button id="vip-create-button" class="button button-primary" type="submit">إنشاء حساب +</button>
+        </form>
+        <p id="vip-account-message" class="status" role="status"></p>
+        <div class="vip-toolbar" style="margin-top:18px">
+          <input id="vip-account-search" type="search" placeholder="ابحث باسم الحساب أو الـ ID…" aria-label="بحث في الحسابات">
+          <select id="vip-account-page-size" aria-label="عدد الصفوف">
+            <option value="10">10 / صفحة</option>
+            <option value="20">20 / صفحة</option>
+            <option value="30">30 / صفحة</option>
+            <option value="40">40 / صفحة</option>
+            <option value="50">50 / صفحة</option>
+          </select>
+          <button id="vip-prune-accounts" class="button button-ghost button-sm" type="button">🧹 حذف المنتهية</button>
+        </div>
+        <div id="vip-accounts"></div>
+        <div id="vip-accounts-pager" class="vip-pager"></div>
+      </div>
+
+      <!-- ---- payments / SMS ---- -->
+      <div data-vip-admin-pane="sms">
+        <h3>📜 سجل كل عمليات فودافون كاش — SMS + إشعارات أنا فودافون</h3>
+        <div class="vip-toolbar">
+          <input id="vip-sms-search" type="search" placeholder="ابحث برقم المحوّل…" aria-label="بحث في التحويلات">
+          <select id="vip-sms-channel" aria-label="القناة">
+            <option value="">كل القنوات</option>
+            <option value="sms">SMS 💬</option>
+            <option value="notify">إشعار أنا فودافون 📱</option>
+          </select>
+        </div>
+        <p id="vip-sms-count" class="status">…</p>
+        <div id="vip-sms-log" class="vip-sms-scroll"></div>
+        <p id="vip-sms-log-empty" class="vip-empty">مفيش عمليات مسجلة</p>
+
+        <h3>📥 آخر محاولات وصلت للويبهوك (خام)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الوقت</th><th>المصدر</th><th>التوكن</th><th>النص</th></tr></thead>
+            <tbody id="vip-sms-hits"></tbody>
+          </table>
+        </div>
+        <p id="vip-sms-hits-empty" class="vip-empty">مفيش رسائل لسه</p>
+
+        <h3>⚠️ تحويلات ملهاش طلب مطابق</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الوقت</th><th>الرقم</th><th>المبالغ</th><th>السبب</th></tr></thead>
+            <tbody id="vip-sms-unmatched"></tbody>
+          </table>
+        </div>
+        <p id="vip-sms-unmatched-empty" class="vip-empty">مفيش حاجة غير مطابقة 🎉</p>
+      </div>
+
+      <!-- ---- all runs ---- -->
+      <div data-vip-admin-pane="runs">
+        <h3>⚡ حلول الحل السريع</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الكود</th><th>الكورس</th><th>الطالب</th><th>الحالة</th><th>بدأ</th><th>إجراء</th></tr></thead>
+            <tbody id="vip-admin-quick-runs"></tbody>
+          </table>
+        </div>
+        <p id="vip-admin-quick-empty" class="vip-empty">مفيش حلول دلوقتي</p>
+
+        <h3>👑 حلول VIP</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المالك</th><th>الطالب</th><th>الكورس</th><th>الحالة</th><th>بدأ</th><th>إجراء</th></tr></thead>
+            <tbody id="vip-admin-vip-runs"></tbody>
+          </table>
+        </div>
+        <p id="vip-admin-vip-empty" class="vip-empty">مفيش حلول VIP دلوقتي</p>
+      </div>
+    </section>
+
+    <footer class="vip-footer">
+      <span>QUREO VIP · PRIVATE WORKSPACE</span>
+      <span>تشغيل أسرع. متابعة أوضح. تحكم كامل.</span>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
